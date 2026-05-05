@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="UINLibrary.Application/UINLibrary.Application.csproj" />
+  <Project Path="UINLIBRARY.Domain/UINLIBRARY.Domain.csproj" />
+  <Project Path="UINLibrary.Infrastructure/UINLibrary.Infrastructure.csproj" />
+  <Project Path="UINLibrary.WebApi/UINLibrary.WebApi.csproj" Id="6a750399-cbaf-4bbb-9dfc-4aeba97cddd7" />
+  <Project Path="UINLibrary.WpfClient/UINLibrary.WpfClient.csproj" Id="6a6c4e4b-513e-4009-a8ce-3202e0598e7b" />
+</Solution>

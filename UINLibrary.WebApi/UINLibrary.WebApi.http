@@ -1,0 +1,6 @@
+@UINLibrary.WebApi_HostAddress = http://localhost:5055
+
+GET {{UINLibrary.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

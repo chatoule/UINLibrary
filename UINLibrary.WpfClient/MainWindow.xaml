@@ -1,0 +1,109 @@
+﻿<Window x:Class="UINLibrary.WpfClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UIN Library - Gestion des Livres" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITRE -->
+        <TextBlock Grid.Row="0" Text="📚 UIN Library - Clean Architecture" 
+                   FontSize="20" FontWeight="Bold" Margin="0,0,0,10"
+                   Foreground="#00855A"/>
+
+        <!-- FORMULAIRE -->
+        <GroupBox Grid.Row="1" Header="Ajouter / Modifier un livre" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="5">
+                    <Label Content="Titre *"/>
+                    <TextBox x:Name="TxtTitre" Height="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="5">
+                    <Label Content="Auteur *"/>
+                    <TextBox x:Name="TxtAuteur" Height="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="5">
+                    <Label Content="ISBN"/>
+                    <TextBox x:Name="TxtISBN" Height="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="0" Grid.Row="1" Margin="5">
+                    <Label Content="Année"/>
+                    <TextBox x:Name="TxtAnnee" Height="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="1" Margin="5">
+                    <Label Content="Catégorie"/>
+                    <ComboBox x:Name="CmbCategorie" Height="30">
+                        <ComboBoxItem>Science</ComboBoxItem>
+                        <ComboBoxItem>Litterature</ComboBoxItem>
+                        <ComboBoxItem>Histoire</ComboBoxItem>
+                        <ComboBoxItem>Technique</ComboBoxItem>
+                        <ComboBoxItem>Autre</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Grid.Row="1" Margin="5" 
+                            VerticalAlignment="Bottom">
+                    <Button x:Name="BtnAjouter" Content="➕ Ajouter" 
+                            Height="30" Background="#00855A" Foreground="White"
+                            Click="BtnAjouter_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- LISTE DES LIVRES -->
+        <DataGrid Grid.Row="2" x:Name="DgLivres" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Titre" Binding="{Binding Titre}" Width="200"/>
+                <DataGridTextColumn Header="Auteur" Binding="{Binding Auteur}" Width="150"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="120"/>
+                <DataGridTextColumn Header="Année" Binding="{Binding AnneePublication}" Width="60"/>
+                <DataGridTextColumn Header="Catégorie" Binding="{Binding Categorie}" Width="100"/>
+                <DataGridCheckBoxColumn Header="Disponible" Binding="{Binding Disponible}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- BOUTONS -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="BtnActualiser" Content="🔄 Actualiser" 
+                    Width="120" Height="35" Margin="5"
+                    Click="BtnActualiser_Click"/>
+            <Button x:Name="BtnSupprimer" Content="🗑️ Supprimer" 
+                    Width="120" Height="35" Margin="5"
+                    Background="#e74c3c" Foreground="White"
+                    Click="BtnSupprimer_Click"/>
+            <Button x:Name="BtnUndo" Content="↩️ Undo" 
+                    Width="120" Height="35" Margin="5"
+                    Background="#f39c12" Foreground="White"
+                    Click="BtnUndo_Click"/>
+            <Button x:Name="BtnRedo" Content="↪️ Redo" 
+                    Width="120" Height="35" Margin="5"
+                    Background="#3498db" Foreground="White"
+                    Click="BtnRedo_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
